@@ -70,6 +70,7 @@ func New(version string) func() *schema.Provider {
 			},
 			DataSourcesMap: map[string]*schema.Resource{
 				"unifi_ap_group":       dataAPGroup(),
+				"unifi_firewall_zone":  dataFirewallZone(),
 				"unifi_network":        dataNetwork(),
 				"unifi_port_profile":   dataPortProfile(),
 				"unifi_radius_profile": dataRADIUSProfile(),
@@ -79,20 +80,23 @@ func New(version string) func() *schema.Provider {
 			},
 			ResourcesMap: map[string]*schema.Resource{
 				// TODO: "unifi_ap_group"
-				"unifi_device":         resourceDevice(),
-				"unifi_dynamic_dns":    resourceDynamicDNS(),
-				"unifi_firewall_group": resourceFirewallGroup(),
-				"unifi_firewall_rule":  resourceFirewallRule(),
-				"unifi_network":        resourceNetwork(),
-				"unifi_port_forward":   resourcePortForward(),
-				"unifi_port_profile":   resourcePortProfile(),
-				"unifi_radius_profile": resourceRadiusProfile(),
-				"unifi_site":           resourceSite(),
-				"unifi_static_route":   resourceStaticRoute(),
-				"unifi_user_group":     resourceUserGroup(),
-				"unifi_user":           resourceUser(),
-				"unifi_wlan":           resourceWLAN(),
-				"unifi_account":        resourceAccount(),
+				"unifi_device":          resourceDevice(),
+				"unifi_dynamic_dns":     resourceDynamicDNS(),
+				"unifi_firewall_group":  resourceFirewallGroup(),
+				"unifi_firewall_policy": resourceFirewallPolicy(),
+				"unifi_firewall_rule":   resourceFirewallRule(),
+				"unifi_firewall_zone":   resourceFirewallZone(),
+				"unifi_network":         resourceNetwork(),
+				"unifi_port_forward":    resourcePortForward(),
+				"unifi_port_profile":    resourcePortProfile(),
+				"unifi_radius_profile":  resourceRadiusProfile(),
+				"unifi_site":            resourceSite(),
+				"unifi_static_route":    resourceStaticRoute(),
+				"unifi_traffic_route":   resourceTrafficRoute(),
+				"unifi_user_group":      resourceUserGroup(),
+				"unifi_user":            resourceUser(),
+				"unifi_wlan":            resourceWLAN(),
+				"unifi_account":         resourceAccount(),
 
 				"unifi_setting_mgmt":   resourceSettingMgmt(),
 				"unifi_setting_radius": resourceSettingRadius(),
@@ -229,6 +233,24 @@ type unifiClient interface {
 
 	GetSettingRadius(ctx context.Context, id string) (*unifi.SettingRadius, error)
 	UpdateSettingRadius(ctx context.Context, site string, d *unifi.SettingRadius) (*unifi.SettingRadius, error)
+
+	ListFirewallZone(ctx context.Context, site string) ([]unifi.FirewallZone, error)
+	GetFirewallZone(ctx context.Context, site, id string) (*unifi.FirewallZone, error)
+	DeleteFirewallZone(ctx context.Context, site, id string) error
+	CreateFirewallZone(ctx context.Context, site string, d *unifi.FirewallZone) (*unifi.FirewallZone, error)
+	UpdateFirewallZone(ctx context.Context, site string, d *unifi.FirewallZone) (*unifi.FirewallZone, error)
+
+	ListFirewallPolicy(ctx context.Context, site string) ([]unifi.FirewallPolicy, error)
+	GetFirewallPolicy(ctx context.Context, site, id string) (*unifi.FirewallPolicy, error)
+	DeleteFirewallPolicy(ctx context.Context, site, id string) error
+	CreateFirewallPolicy(ctx context.Context, site string, d *unifi.FirewallPolicy) (*unifi.FirewallPolicy, error)
+	UpdateFirewallPolicy(ctx context.Context, site string, d *unifi.FirewallPolicy) (*unifi.FirewallPolicy, error)
+
+	ListTrafficRoute(ctx context.Context, site string) ([]unifi.TrafficRoute, error)
+	GetTrafficRoute(ctx context.Context, site, id string) (*unifi.TrafficRoute, error)
+	DeleteTrafficRoute(ctx context.Context, site, id string) error
+	CreateTrafficRoute(ctx context.Context, site string, d *unifi.TrafficRoute) (*unifi.TrafficRoute, error)
+	UpdateTrafficRoute(ctx context.Context, site string, d *unifi.TrafficRoute) (*unifi.TrafficRoute, error)
 }
 
 type client struct {

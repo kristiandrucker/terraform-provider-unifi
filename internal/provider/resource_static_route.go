@@ -40,6 +40,12 @@ func resourceStaticRoute() *schema.Resource {
 				Type:        schema.TypeString,
 				Required:    true,
 			},
+			"enabled": {
+				Description: "Whether the static route is enabled.",
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Default:     true,
+			},
 
 			"network": {
 				Description:      "The network subnet address.",
@@ -102,7 +108,7 @@ func resourceStaticRouteGetResourceData(d *schema.ResourceData) (*unifi.Routing,
 	t := d.Get("type").(string)
 
 	r := &unifi.Routing{
-		Enabled: true,
+		Enabled: d.Get("enabled").(bool),
 		Type:    "static-route",
 
 		Name:                d.Get("name").(string),
@@ -127,6 +133,7 @@ func resourceStaticRouteGetResourceData(d *schema.ResourceData) (*unifi.Routing,
 func resourceStaticRouteSetResourceData(resp *unifi.Routing, d *schema.ResourceData, site string) diag.Diagnostics {
 	d.Set("site", site)
 	d.Set("name", resp.Name)
+	d.Set("enabled", resp.Enabled)
 	d.Set("network", cidrZeroBased(resp.StaticRouteNetwork))
 	d.Set("distance", resp.StaticRouteDistance)
 

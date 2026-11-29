@@ -95,6 +95,13 @@ func resourcePortForward() *schema.Resource {
 					validation.IsIPv4Address,
 					cidrValidate,
 				),
+				ConflictsWith: []string{"src_firewall_group_id"},
+			},
+			"src_firewall_group_id": {
+				Description:   "The ID of an address firewall group (`unifi_firewall_group`) to limit the source to.",
+				Type:          schema.TypeString,
+				Optional:      true,
+				ConflictsWith: []string{"src_ip"},
 			},
 		},
 	}
@@ -123,7 +130,7 @@ func resourcePortForwardCreate(ctx context.Context, d *schema.ResourceData, meta
 }
 
 func resourcePortForwardGetResourceData(d *schema.ResourceData) (*unifi.PortForward, error) {
-	return &unifi.PortForward{
+	pf := &unifi.PortForward{
 		DstPort:       d.Get("dst_port").(string),
 		Enabled:       d.Get("enabled").(bool),
 		Fwd:           d.Get("fwd_ip").(string),
@@ -133,7 +140,19 @@ func resourcePortForwardGetResourceData(d *schema.ResourceData) (*unifi.PortForw
 		PfwdInterface: d.Get("port_forward_interface").(string),
 		Proto:         d.Get("protocol").(string),
 		Src:           d.Get("src_ip").(string),
-	}, nil
+	}
+
+	if groupID := d.Get("src_firewall_group_id").(string); groupID != "" {
+		pf.Src = ""
+		pf.SrcLimitingEnabled = true
+		pf.SrcLimitingType = "firewall_group"
+		pf.SrcFirewallGroupID = groupID
+	} else if pf.Src != "any" {
+		pf.SrcLimitingEnabled = true
+		pf.SrcLimitingType = "ip"
+	}
+
+	return pf, nil
 }
 
 func resourcePortForwardSetResourceData(resp *unifi.PortForward, d *schema.ResourceData, site string) diag.Diagnostics {
@@ -146,7 +165,18 @@ func resourcePortForwardSetResourceData(resp *unifi.PortForward, d *schema.Resou
 	d.Set("name", resp.Name)
 	d.Set("port_forward_interface", resp.PfwdInterface)
 	d.Set("protocol", resp.Proto)
-	d.Set("src_ip", resp.Src)
+
+	if resp.SrcLimitingEnabled && resp.SrcLimitingType == "firewall_group" {
+		d.Set("src_ip", "any")
+		d.Set("src_firewall_group_id", resp.SrcFirewallGroupID)
+	} else {
+		src := resp.Src
+		if src == "" {
+			src = "any"
+		}
+		d.Set("src_ip", src)
+		d.Set("src_firewall_group_id", "")
+	}
 
 	return nil
 }

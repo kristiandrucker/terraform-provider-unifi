@@ -26,10 +26,9 @@ description: |-
 - `port_forward_interface` (String) The port forwarding interface. Can be `wan`, `wan2`, or `both`.
 - `protocol` (String) The protocol for the port forwarding rule. Can be `tcp`, `udp`, or `tcp_udp`. Defaults to `tcp_udp`.
 - `site` (String) The name of the site to associate the port forwarding rule with.
+- `src_firewall_group_id` (String) The ID of an address firewall group (`unifi_firewall_group`) to limit the source to.
 - `src_ip` (String) The source IPv4 address (or CIDR) of the port forwarding rule. For all traffic, specify `any`. Defaults to `any`.
 
 ### Read-Only
 
 - `id` (String) The ID of the port forwarding rule.
-
-

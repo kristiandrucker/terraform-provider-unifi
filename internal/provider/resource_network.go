@@ -633,6 +633,13 @@ func resourceNetworkRead(ctx context.Context, d *schema.ResourceData, meta inter
 		return diag.FromErr(err)
 	}
 
+	// UniFi Network 9 moved networks to UUID IDs and still resolves the old
+	// ObjectIDs (legacy_id); adopt the current ID so references to the network
+	// (firewall zones and policies, traffic routes) match what the API returns.
+	if resp.ID != "" && resp.ID != id {
+		d.SetId(resp.ID)
+	}
+
 	return resourceNetworkSetResourceData(resp, d, site)
 }
 

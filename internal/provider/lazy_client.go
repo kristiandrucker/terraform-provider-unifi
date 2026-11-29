@@ -589,3 +589,108 @@ func (c *lazyClient) UpdateSettingRadius(ctx context.Context, site string, d *un
 	}
 	return c.inner.UpdateSettingRadius(ctx, site, d)
 }
+
+func (c *lazyClient) ListFirewallZone(ctx context.Context, site string) ([]unifi.FirewallZone, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.ListFirewallZone(ctx, site)
+}
+
+func (c *lazyClient) GetFirewallZone(ctx context.Context, site, id string) (*unifi.FirewallZone, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.GetFirewallZone(ctx, site, id)
+}
+
+func (c *lazyClient) DeleteFirewallZone(ctx context.Context, site, id string) error {
+	if err := c.init(ctx); err != nil {
+		return err
+	}
+	return c.inner.DeleteFirewallZone(ctx, site, id)
+}
+
+func (c *lazyClient) CreateFirewallZone(ctx context.Context, site string, d *unifi.FirewallZone) (*unifi.FirewallZone, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.CreateFirewallZone(ctx, site, d)
+}
+
+func (c *lazyClient) UpdateFirewallZone(ctx context.Context, site string, d *unifi.FirewallZone) (*unifi.FirewallZone, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.UpdateFirewallZone(ctx, site, d)
+}
+
+func (c *lazyClient) ListFirewallPolicy(ctx context.Context, site string) ([]unifi.FirewallPolicy, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.ListFirewallPolicy(ctx, site)
+}
+
+func (c *lazyClient) GetFirewallPolicy(ctx context.Context, site, id string) (*unifi.FirewallPolicy, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.GetFirewallPolicy(ctx, site, id)
+}
+
+func (c *lazyClient) DeleteFirewallPolicy(ctx context.Context, site, id string) error {
+	if err := c.init(ctx); err != nil {
+		return err
+	}
+	return c.inner.DeleteFirewallPolicy(ctx, site, id)
+}
+
+func (c *lazyClient) CreateFirewallPolicy(ctx context.Context, site string, d *unifi.FirewallPolicy) (*unifi.FirewallPolicy, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.CreateFirewallPolicy(ctx, site, d)
+}
+
+func (c *lazyClient) UpdateFirewallPolicy(ctx context.Context, site string, d *unifi.FirewallPolicy) (*unifi.FirewallPolicy, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.UpdateFirewallPolicy(ctx, site, d)
+}
+
+func (c *lazyClient) ListTrafficRoute(ctx context.Context, site string) ([]unifi.TrafficRoute, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.ListTrafficRoute(ctx, site)
+}
+
+func (c *lazyClient) GetTrafficRoute(ctx context.Context, site, id string) (*unifi.TrafficRoute, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.GetTrafficRoute(ctx, site, id)
+}
+
+func (c *lazyClient) DeleteTrafficRoute(ctx context.Context, site, id string) error {
+	if err := c.init(ctx); err != nil {
+		return err
+	}
+	return c.inner.DeleteTrafficRoute(ctx, site, id)
+}
+
+func (c *lazyClient) CreateTrafficRoute(ctx context.Context, site string, d *unifi.TrafficRoute) (*unifi.TrafficRoute, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.CreateTrafficRoute(ctx, site, d)
+}
+
+func (c *lazyClient) UpdateTrafficRoute(ctx context.Context, site string, d *unifi.TrafficRoute) (*unifi.TrafficRoute, error) {
+	if err := c.init(ctx); err != nil {
+		return nil, err
+	}
+	return c.inner.UpdateTrafficRoute(ctx, site, d)
+}

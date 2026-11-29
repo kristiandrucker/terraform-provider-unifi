@@ -49,6 +49,7 @@ resource "unifi_static_route" "interface" {
 
 ### Optional
 
+- `enabled` (Boolean) Whether the static route is enabled. Defaults to `true`.
 - `interface` (String) The interface of the static route (only valid for `interface-route` type). This can be `WAN1`, `WAN2`, or a network ID.
 - `next_hop` (String) The next hop of the static route (only valid for `nexthop-route` type).
 - `site` (String) The name of the site to associate the static route with.
@@ -56,5 +57,3 @@ resource "unifi_static_route" "interface" {
 ### Read-Only
 
 - `id` (String) The ID of the static route.
-
-
