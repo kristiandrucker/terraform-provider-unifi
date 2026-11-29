@@ -16,7 +16,7 @@ require (
 	github.com/hashicorp/terraform-plugin-docs v0.19.4
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.34.0
 	github.com/hashicorp/terraform-plugin-testing v1.8.0
-	github.com/kristiandrucker/go-unifi v0.0.0-20261129120942-d943306cf5f4
+	github.com/kristiandrucker/go-unifi v0.0.0-20261129152007-3269005ed93c
 	github.com/testcontainers/testcontainers-go v0.31.0
 	github.com/testcontainers/testcontainers-go/modules/compose v0.31.0
 )
